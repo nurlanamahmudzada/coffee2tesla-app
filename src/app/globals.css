@@ -124,3 +124,26 @@
     @apply bg-background text-foreground;
   }
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-shame {
+  scrollbar-width: thin;
+  scrollbar-color: #f59e0b transparent;
+}
+.scrollbar-shame::-webkit-scrollbar {
+  width: 2px;
+}
+.scrollbar-shame::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-shame::-webkit-scrollbar-thumb {
+  background: #f59e0b;
+  border-radius: 9999px;
+}

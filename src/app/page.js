@@ -17,34 +17,169 @@ import { Badge } from "@/components/ui/badge";
 
 const PERSONAS = ["Aggressive Uncle", "Sarcastic Uncle", "Zen Master"];
 
-const ROASTS = {
-  "Aggressive Uncle": [
-    "ARE YOU KIDDING ME?! That money could've bought you a REAL investment! Delete your wallet app!",
-    "I didn't survive a recession so you could blow money on THIS! Get it together!",
-    "You call this budgeting?! My blood pressure is through the ROOF right now!",
-    "THAT'S IT. I'm calling your mother. She needs to know about this financial disaster!",
-    "Back in MY day we walked 10 miles to save a PENNY. And you just torched THAT?!",
-    "You're burning money faster than a dumpster fire! I can't even LOOK at you right now!",
-    "THIS is why you'll never own a Tesla! You're basically FUNDING someone else's!",
-  ],
-  "Sarcastic Uncle": [
-    "Oh wow, what a totally necessary purchase. Your future self is SO proud right now.",
-    "Sure, who needs retirement when you've got THAT? Brilliant financial strategy.",
-    "Ah yes, the classic 'I deserve this' move. Your bank account deserves better, though.",
-    "Incredible. You just speed-ran your way further from a Tesla. New personal record!",
-    "Let me write that down in the 'Things That Definitely Won't Haunt You Later' journal.",
-    "Oh look, another essential purchase. Jeff Bezos is shaking in his boots at your spending prowess.",
-    "Congratulations, you just bought yourself approximately 0.00001% of a Tesla. Progress!",
-  ],
-  "Zen Master": [
-    "The river of spending flows endlessly... but your wallet, like the river, will one day run dry.",
-    "Breathe in abundance, breathe out... that purchase. Let the regret wash over you like a gentle wave.",
-    "Every dollar spent is a lesson. You, my child, are becoming VERY educated.",
-    "The universe provides, but it also keeps receipts. Meditate on that.",
-    "Money is energy, and you just released a LOT of energy into the void. Namaste.",
-    "The path to enlightenment is free. Everything else, apparently, you're buying.",
-    "Be like water — but perhaps stop flowing so freely toward the cash register.",
-  ],
+const CATEGORIES = [
+  {
+    key: "coffee",
+    emoji: "☕",
+    label: "Coffee",
+    color: "text-amber-600",
+    border: "border-amber-600",
+    keywords: ["coffee", "kahve", "latte", "starbucks", "espresso", "tea", "çay", "nespresso", "brew", "mocha", "cappuccino", "macchiato"],
+  },
+  {
+    key: "dining",
+    emoji: "🍗",
+    label: "Dining",
+    color: "text-orange-500",
+    border: "border-orange-500",
+    keywords: ["yemek", "dinner", "burger", "pizza", "et", "tavuk", "restaurant", "kebap", "döner", "sushi", "lunch", "brunch", "food", "eat", "meal", "taco", "ramen", "toast", "avocado"],
+  },
+  {
+    key: "entertainment",
+    emoji: "🎡",
+    label: "Entertainment",
+    color: "text-pink-500",
+    border: "border-pink-500",
+    keywords: ["sinema", "cinema", "game", "oyun", "konser", "party", "eğlence", "netflix", "spotify", "ticket", "bilet", "steam", "movie", "concert", "hulu", "disney", "subscribe", "subscription"],
+  },
+  {
+    key: "shopping",
+    emoji: "🛍️",
+    label: "Shopping",
+    color: "text-purple-500",
+    border: "border-purple-500",
+    keywords: ["amazon", "trendyol", "clothes", "elbise", "ayakkabı", "shoes", "shop", "zara", "nike", "kargo", "adidas", "shein", "jacket", "hoodie", "sneakers"],
+  },
+];
+
+const MISC_CATEGORY = {
+  key: "misc",
+  emoji: "📦",
+  label: "Misc Waste",
+  color: "text-zinc-400",
+  border: "border-zinc-400",
+};
+
+function classifyExpense(itemName) {
+  const lower = itemName.toLowerCase();
+  for (const cat of CATEGORIES) {
+    if (cat.keywords.some((kw) => lower.includes(kw))) return cat;
+  }
+  return MISC_CATEGORY;
+}
+
+const CATEGORY_ROASTS = {
+  "Aggressive Uncle": {
+    coffee: [
+      "Another latte?! Your heart is RACING but your bank account is FLATLINING! Buy a kettle, you failure!",
+      "You've spent more on coffee this month than most people spend on RENT! Are you INSANE?!",
+      "Starbucks should name a drink after you — 'The Financially Irresponsible Venti'! WAKE UP!",
+      "I can HEAR your wallet crying from here! That coffee better grant you SUPERPOWERS!",
+      "At this rate, your blood is 90% caffeine and 0% financial sense! CUT IT OUT!",
+    ],
+    dining: [
+      "Eating out AGAIN?! Your kitchen is gathering DUST and your wallet is gathering DEBT!",
+      "I didn't raise you to throw money at restaurants! Learn to COOK, for crying out loud!",
+      "That meal costs more than my WEEKLY groceries! You're a walking financial DISASTER!",
+      "Gordon Ramsay would slap that plate out of your hand if he saw the PRICE! Absolutely SHAMEFUL!",
+      "Your fridge is FULL of food rotting away while you eat out! This is CRIMINAL behavior!",
+    ],
+    entertainment: [
+      "Another subscription?! You're collecting streaming services like they're POKEMON! STOP IT!",
+      "You're PAYING to rot your brain?! At least read a BOOK about investing — those are FREE at the library!",
+      "Entertainment budget?! Your ENTIRE LIFE is entertainment at this spending rate! Get SERIOUS!",
+      "That ticket money could've been INVESTED! But no, you chose temporary joy over PERMANENT wealth!",
+      "You've got more subscriptions than brain cells dedicated to SAVING! Cancel something NOW!",
+    ],
+    shopping: [
+      "MORE shopping?! Your closet is BURSTING and your bank account is WEEPING! Enough!",
+      "You don't need new clothes, you need a new FINANCIAL ADVISOR! This is INSANITY!",
+      "Amazon should send you a THANK YOU card — you're single-handedly funding Bezos's next rocket!",
+      "That package at the door isn't a delivery, it's a TOMBSTONE for your savings! WAKE UP!",
+      "Fast fashion, fast spending, fast track to BROKE! Return it NOW!",
+    ],
+    misc: [
+      "I don't even know WHAT that is, but I KNOW you can't afford it! Another way to stay BROKE!",
+      "What even IS this purchase?! Are you just INVENTING new ways to waste money now?!",
+      "If I can't categorize it, you DEFINITELY didn't need it! Financial DISASTER!",
+      "Mystery spending is the WORST kind! At least with coffee I can understand the addiction!",
+      "Unidentifiable expenses?! Your budget looks like a CRIME SCENE! Get it TOGETHER!",
+    ],
+  },
+  "Sarcastic Uncle": {
+    coffee: [
+      "Oh look, another coffee. At this point just have them direct-deposit your paycheck to Starbucks.",
+      "You know what's cheaper than a latte? Tap water. But sure, treat yourself to bankruptcy.",
+      "Your caffeine addiction is the most committed relationship you've ever had. Sadly, it's one-sided.",
+      "Fun fact: you could retire 3 years earlier if you stopped buying fancy coffee. But sure, oat milk it is.",
+      "Another day, another overpriced bean water. Your barista knows your name but your financial advisor doesn't.",
+    ],
+    dining: [
+      "Eating out again? Your kitchen must be the cleanest room in the house since you never use it.",
+      "Ah yes, paying someone $25 to assemble ingredients you already have at home. Peak intelligence.",
+      "Your DoorDash driver sees you more than your family does. That's not a flex, by the way.",
+      "Restaurant math: $15 meal + $5 tip + $8 delivery + the crushing weight of poor choices = your dinner.",
+      "Gordon Ramsay would be disappointed. Not in the food — in your financial decisions.",
+    ],
+    entertainment: [
+      "The screen flickers, joy fades, but the monthly charge? That's forever. Wise investment.",
+      "Another streaming service? You're building the Netflix of debt. Coming soon: 'Broke and Bingeing.'",
+      "You spend more on entertainment than most countries spend on education. Priorities, am I right?",
+      "That ticket could've been a stock. But sure, temporary dopamine over long-term wealth. Classic you.",
+      "Your subscription list is longer than your resume. Maybe prioritize differently?",
+    ],
+    shopping: [
+      "New clothes for someone who works from home. The fashion show for your couch must be spectacular.",
+      "Another package? At this point, your mailman deserves a holiday bonus. From YOU.",
+      "Retail therapy implies you're getting better. Your bank statement says otherwise.",
+      "You're not supporting the economy, you're single-handedly CARRYING it. Heroic, really.",
+      "That shopping cart total would make a grown accountant weep. But you clicked 'Place Order' anyway.",
+    ],
+    misc: [
+      "I don't even know what that is, but I know you can't afford it. Congratulations on creative bankruptcy.",
+      "Mystery purchase? Even your spending habits have given up on making sense. Impressive commitment.",
+      "Unclassifiable spending — like your financial strategy. Both: chaotic and terrifying.",
+      "When even AI can't figure out what you bought, you know you've reached peak financial chaos.",
+      "A purchase so random even the algorithm is confused. Your unpredictability is your only consistent trait.",
+    ],
+  },
+  "Zen Master": {
+    coffee: [
+      "The bean water calls to you again... but inner peace requires no caffeine, only discipline.",
+      "Each sip is a fleeting moment. Each dollar spent is a permanent departure. Reflect on this.",
+      "The coffee warms your hands but cools your savings. Find warmth within, not within a cup.",
+      "A true master brews their own path — and their own coffee. The Keurig awaits at home.",
+      "The latte art is beautiful, yet impermanent. Like your bank balance after this purchase.",
+    ],
+    dining: [
+      "The plate empties, the stomach fills, but the wallet... the wallet knows only loss. Be still.",
+      "To dine out is to outsource your nourishment. To cook is to nourish your soul AND your savings.",
+      "The restaurant feeds the body. Home cooking feeds the spirit. Which hunger do you truly feel?",
+      "A meal shared is a joy doubled. A meal expensed is a balance halved. Choose wisely, grasshopper.",
+      "The chopsticks rise and fall, as does your account balance. Seek harmony in the kitchen.",
+    ],
+    entertainment: [
+      "The screen flickers and joy fades, but the debt remains eternal. Seek wealth in silence.",
+      "Entertainment distracts the mind from what matters. Your bank statement is trying to tell you something.",
+      "The ticket buys a memory. The memory fades. The charge persists. Such is the cycle of spending.",
+      "A thousand streams of content, yet inner peace requires none. Unsubscribe from desire.",
+      "The wise person finds entertainment in a sunset. It costs nothing and returns everything.",
+    ],
+    shopping: [
+      "You acquire things, yet the void within grows larger. Possessions cannot fill what only savings can.",
+      "The package arrives, dopamine rises, then falls. Only your credit card statement remains elevated.",
+      "To shop is to seek externally what already exists internally. Look inward. Save outward.",
+      "The cart overflows, but the spirit remains empty. True abundance is a full savings account.",
+      "Each purchase weighs down the soul. Travel light, spend less, arrive at financial freedom sooner.",
+    ],
+    misc: [
+      "A purchase beyond classification... much like your financial strategy. The universe weeps gently.",
+      "Even the cosmos cannot identify this expense. Perhaps it was not meant to be spent.",
+      "The unknowable purchase — a mystery to all, including your future self reviewing this statement.",
+      "When spending transcends category, it achieves a new form: pure, unfiltered financial chaos. Breathe.",
+      "This expense exists beyond labels. Unfortunately, your bank labels it very clearly: minus.",
+    ],
+  },
 };
 
 const WISDOMS = [
@@ -58,12 +193,10 @@ const WISDOMS = [
   "Your future Tesla is crying in a showroom somewhere, waiting for you to get your act together.",
 ];
 
-const SHAME_EMOJIS = ["🤡", "💸", "😱", "📉"];
-
 const DEFAULT_EXPENSES = [
-  { id: "default-1", name: "Overpriced Avocado Toast", amount: 22 },
-  { id: "default-2", name: "Subscription I Forgot", amount: 15 },
-  { id: "default-3", name: "Third Coffee Today", amount: 6 },
+  { id: "default-1", name: "Overpriced Avocado Toast", amount: 22, category: "dining", emoji: "🍗", categoryLabel: "Dining", categoryColor: "text-orange-500" },
+  { id: "default-2", name: "Subscription I Forgot", amount: 15, category: "entertainment", emoji: "🎡", categoryLabel: "Entertainment", categoryColor: "text-pink-500" },
+  { id: "default-3", name: "Third Coffee Today", amount: 6, category: "coffee", emoji: "☕", categoryLabel: "Coffee", categoryColor: "text-amber-600" },
 ];
 
 function safeGetItem(key) {
@@ -93,6 +226,7 @@ export default function Home() {
   const [itemName, setItemName] = useState("");
   const [itemAmount, setItemAmount] = useState("");
   const [wisdom, setWisdom] = useState("");
+  const [inputFlash, setInputFlash] = useState(null);
 
   useEffect(() => {
     const storedName = safeGetItem("c2t_name");
@@ -189,18 +323,28 @@ export default function Home() {
       toast.error("Enter a real amount!");
       return;
     }
+    const cat = classifyExpense(itemName.trim());
     const newExpense = {
       id: Date.now().toString(),
       name: itemName.trim(),
       amount: Number(itemAmount),
+      category: cat.key,
+      emoji: cat.emoji,
+      categoryLabel: cat.label,
+      categoryColor: cat.color,
     };
     setExpenses((prev) => [newExpense, ...prev]);
+
+    setInputFlash(cat.border);
+    setTimeout(() => setInputFlash(null), 600);
+
+    const personaRoasts = CATEGORY_ROASTS[persona] || CATEGORY_ROASTS["Aggressive Uncle"];
+    const roastList = personaRoasts[cat.key] || personaRoasts["misc"];
+    const roast = roastList[Math.floor(Math.random() * roastList.length)];
+    toast(roast, { icon: cat.emoji, duration: 5000 });
+
     setItemName("");
     setItemAmount("");
-
-    const roastList = ROASTS[persona] || ROASTS["Aggressive Uncle"];
-    const roast = roastList[Math.floor(Math.random() * roastList.length)];
-    toast(roast, { icon: "🔥", duration: 5000 });
   }
 
   function handleDeleteExpense(id) {
@@ -217,7 +361,7 @@ export default function Home() {
       `Remaining: $${remainingAmount.toFixed(2)}`,
       `AI Discipline Score: ${disciplineScore}/100`,
       `---`,
-      ...expenses.map((e) => `• ${e.name}: $${Number(e.amount).toFixed(2)}`),
+      ...expenses.map((e) => `${e.emoji || "📦"} ${e.name} (${e.categoryLabel || "Misc"}): $${Number(e.amount).toFixed(2)}`),
       `---`,
       `I'm ${percentageSpent.toFixed(0)}% through my budget. Send help.`,
     ].join("\n");
@@ -252,7 +396,7 @@ export default function Home() {
 
   return (
     <div className="dark">
-      <div className="min-h-screen bg-zinc-950 text-zinc-50 flex flex-col items-center font-sans">
+      <div className="min-h-screen bg-zinc-950 text-zinc-50 flex flex-col items-center font-sans overflow-x-hidden">
         <Toaster theme="dark" richColors position="top-center" />
         <div className="w-full max-w-[450px] px-4 py-6 overflow-hidden">
           <AnimatePresence mode="wait">
@@ -459,7 +603,7 @@ export default function Home() {
                         placeholder="e.g. Artisanal Kombucha"
                         value={itemName}
                         onChange={(e) => setItemName(e.target.value)}
-                        className="bg-zinc-800 border-zinc-700 text-zinc-100 placeholder:text-zinc-500 h-10"
+                        className={`bg-zinc-800 text-zinc-100 placeholder:text-zinc-500 h-10 transition-colors duration-300 ${inputFlash ? inputFlash : "border-zinc-700"}`}
                       />
                     </div>
                     <div className="flex flex-col gap-2">
@@ -470,7 +614,7 @@ export default function Home() {
                         placeholder="0.00"
                         value={itemAmount}
                         onChange={(e) => setItemAmount(e.target.value)}
-                        className="bg-zinc-800 border-zinc-700 text-zinc-100 placeholder:text-zinc-500 h-10"
+                        className={`bg-zinc-800 text-zinc-100 placeholder:text-zinc-500 h-10 transition-colors duration-300 ${inputFlash ? inputFlash : "border-zinc-700"}`}
                       />
                     </div>
                     <motion.div
@@ -501,43 +645,54 @@ export default function Home() {
                         {expenses.length} regret{expenses.length !== 1 ? "s" : ""}
                       </Badge>
                     </div>
-                    <div className="flex flex-col gap-2 max-h-[40vh] overflow-y-auto overflow-x-hidden pr-1 scrollbar-thin">
-                      <AnimatePresence initial={false}>
-                        {expenses.map((expense) => (
-                          <motion.div
-                            key={expense.id}
-                            layout
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.25 }}
-                          >
-                            <div className="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3">
-                              <div className="flex items-center gap-3">
-                                <span className="text-lg">
-                                  {SHAME_EMOJIS[Math.abs(expense.id.toString().charCodeAt(0)) % SHAME_EMOJIS.length]}
-                                </span>
-                                <div>
-                                  <p className="text-sm font-medium text-zinc-200">
-                                    {expense.name}
-                                  </p>
-                                  <p className="text-xs text-zinc-500">
-                                    ${Number(expense.amount).toFixed(2)}
-                                  </p>
+                    <div className="max-h-[320px] overflow-y-auto overflow-x-hidden no-scrollbar scrollbar-shame">
+                      <div className="relative flex flex-col gap-2">
+                        <AnimatePresence initial={false}>
+                          {expenses.map((expense) => (
+                            <motion.div
+                              key={expense.id}
+                              layout
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{
+                                opacity: 0,
+                                height: 0,
+                                position: "absolute",
+                                width: "100%",
+                              }}
+                              transition={{ duration: 0.25 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3">
+                                <div className="flex items-center gap-3">
+                                  <span className="text-lg">{expense.emoji || "📦"}</span>
+                                  <div>
+                                    <p className="text-sm font-medium text-zinc-200">
+                                      {expense.name}
+                                    </p>
+                                    <div className="flex items-center gap-2">
+                                      <p className="text-xs text-zinc-500">
+                                        ${Number(expense.amount).toFixed(2)}
+                                      </p>
+                                      <span className={`text-[10px] font-medium ${expense.categoryColor || "text-zinc-400"}`}>
+                                        {expense.categoryLabel || "Misc"}
+                                      </span>
+                                    </div>
+                                  </div>
                                 </div>
+                                <motion.button
+                                  whileTap={{ scale: 0.95 }}
+                                  whileHover={{ scale: 1.02 }}
+                                  onClick={() => handleDeleteExpense(expense.id)}
+                                  className="text-zinc-600 hover:text-red-400 transition-colors p-1"
+                                >
+                                  <Trash2 className="size-4" />
+                                </motion.button>
                               </div>
-                              <motion.button
-                                whileTap={{ scale: 0.95 }}
-                                whileHover={{ scale: 1.02 }}
-                                onClick={() => handleDeleteExpense(expense.id)}
-                                className="text-zinc-600 hover:text-red-400 transition-colors p-1"
-                              >
-                                <Trash2 className="size-4" />
-                              </motion.button>
-                            </div>
-                          </motion.div>
-                        ))}
-                      </AnimatePresence>
+                            </motion.div>
+                          ))}
+                        </AnimatePresence>
+                      </div>
                     </div>
                   </div>
                 )}
